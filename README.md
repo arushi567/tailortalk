@@ -107,8 +107,16 @@ The 25% border/pallu crop assumption relies on consistent, flat-lay product phot
 
 The application reads `data.csv` into memory via Pandas at runtime to fetch purchase links. For a substantially larger catalogue, this would need to be migrated to a proper relational database to avoid memory constraints.
 
+### API Rate Limiting
+
+The application utilizes the free tier of the Gemini API. Explicit error handling has been added to gracefully manage:
+
+* `429 Resource Exhausted`
+* `503 Unavailable`
+
+exceptions if demand spikes during testing.
 
 ## Deployment
 
-* **GitHub Repository:** `https://github.com/arushi567/tailortalk`
-
+* **GitHub Repository:** https://github.com/arushi567/tailortalk
+* **Live Application:** https://tailortalk-jtvcr3cy8hhkdpln23pvfp.streamlit.app
