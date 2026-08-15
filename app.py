@@ -160,19 +160,29 @@ if user_text:
 
     with st.chat_message("assistant"):
         with st.spinner("Processing catalogue query..."):
-            reply_text, results = agent.process_message(
-                user_text=user_text,
-                history=st.session_state.agent_history,
-                image_path=query_image_ref
-            )
+            try:
+                reply_text, results = agent.process_message(
+                    user_text=user_text,
+                    history=st.session_state.agent_history,
+                    image_path=query_image_ref
+                )
 
-            st.write(reply_text)
+                st.write(reply_text)
 
-            if results:
-                render_results(results)
+                if results:
+                    render_results(results)
 
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": reply_text,
-        "results": results
-    })
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": reply_text,
+                    "results": results
+                })
+
+            except Exception as e:
+                error_msg = str(e)
+                if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg:
+                    st.warning("The AI servers are currently processing requests. Please wait about 20 seconds and try again.")
+                elif "503" in error_msg or "UNAVAILABLE" in error_msg:
+                    st.warning("The model is experiencing high demand. Please wait a few seconds and try again.")
+                else:
+                    st.error(f"Error: {error_msg}")
