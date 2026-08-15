@@ -7,5 +7,5 @@ index/*.faiss
 index/*.npy
 index/metadata.json
 !index/.gitkeep
-.venv/
+venv/
 .streamlit/secrets.toml
